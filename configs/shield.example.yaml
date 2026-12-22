@@ -1,0 +1,81 @@
+listen: ":8080"
+admin_listen: "127.0.0.1:9090"
+mode: block
+preserve_host: true
+
+upstreams:
+  - http://127.0.0.1:3000
+
+health_check:
+  path: /healthz
+  interval: 5s
+  timeout: 2s
+  fall_threshold: 2
+  rise_threshold: 1
+
+trusted_proxies:
+  - 10.0.0.0/8
+  - 172.16.0.0/12
+
+ip_allow: []
+ip_block:
+  - 198.51.100.0/24
+
+allowed_methods: [GET, HEAD, POST, PUT, PATCH, DELETE, OPTIONS]
+
+limits:
+  max_body_bytes: 1048576
+  max_header_bytes: 16384
+  max_headers: 100
+  max_url_length: 4096
+
+rate_limit:
+  enabled: true
+  requests_per_second: 10
+  burst: 20
+  max_clients: 100000
+  idle_ttl: 10m
+
+timeouts:
+  read_header: 5s
+  read: 30s
+  write: 60s
+  idle: 120s
+  dial: 5s
+  upstream: 30s
+  shutdown: 15s
+
+headers:
+  hsts: false
+  hsts_max_age: 31536000
+  hsts_include_subdomains: false
+  frame_options: DENY
+  referrer_policy: strict-origin-when-cross-origin
+  content_security_policy: "default-src 'self'; frame-ancestors 'none'"
+  remove_server: true
+
+rules:
+  wordpress: false
+  disabled: []
+  log_only: []
+  custom:
+    - id: CUSTOM-001
+      description: block requests that try to reach the internal debug endpoints
+      targets: [path]
+      pattern: ^/(debug|_internal)(/|$)
+      action: block
+
+path_rules:
+  - id: admin-private
+    prefix: /admin
+    action: deny
+    allow_from:
+      - 127.0.0.1
+      - 10.0.0.0/8
+  - id: uploads-binary
+    prefix: /api/upload
+    methods: [POST, PUT]
+    action: skip_inspection
+
+log:
+  level: info
