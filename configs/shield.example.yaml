@@ -70,7 +70,6 @@ path_rules:
     prefix: /admin
     action: deny
     allow_from:
-      - 127.0.0.1
       - 10.0.0.0/8
   - id: uploads-binary
     prefix: /api/upload
