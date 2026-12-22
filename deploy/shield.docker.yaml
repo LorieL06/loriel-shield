@@ -1,0 +1,22 @@
+listen: ":8080"
+admin_listen: ":9090"
+mode: block
+
+upstreams:
+  - http://echo-1:3000
+  - http://echo-2:3000
+
+trusted_proxies: []
+
+rate_limit:
+  enabled: true
+  requests_per_second: 20
+  burst: 40
+
+headers:
+  content_security_policy: "default-src 'self'"
+
+path_rules:
+  - id: admin-private
+    prefix: /admin
+    action: deny

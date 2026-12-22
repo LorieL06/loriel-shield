@@ -1,0 +1,26 @@
+services:
+  echo-1:
+    build: .
+    entrypoint: ["/usr/local/bin/echo"]
+    command: ["-addr", ":3000", "-name", "echo-1"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  echo-2:
+    build: .
+    entrypoint: ["/usr/local/bin/echo"]
+    command: ["-addr", ":3000", "-name", "echo-2"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  shield:
+    build: .
+    depends_on: [echo-1, echo-2]
+    ports:
+      - "8080:8080"
+      - "127.0.0.1:9090:9090"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
