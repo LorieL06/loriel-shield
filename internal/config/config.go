@@ -39,10 +39,6 @@ func (d *Duration) UnmarshalYAML(node *yaml.Node) error {
 	return nil
 }
 
-func (d Duration) MarshalYAML() (any, error) {
-	return d.String(), nil
-}
-
 type Config struct {
 	Listen         string      `yaml:"listen"`
 	AdminListen    string      `yaml:"admin_listen"`
