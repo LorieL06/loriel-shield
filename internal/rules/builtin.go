@@ -16,6 +16,8 @@ type spec struct {
 	patterns    []string
 }
 
+var scannerNames = []string{"sqlmap", "nikto", "nmap", "masscan", "acunetix", "nessus", "openvas", "wpscan", "dirbuster", "gobuster", "feroxbuster", "ffuf", "nuclei", "zgrab", "hydra", "w3af", "arachni", "netsparker", "joomscan", "whatweb", "wfuzz", "jaeles"}
+
 const shellCommands = `(cat|ls|id|whoami|uname|wget|curl|nc|ncat|netcat|bash|sh|zsh|python[23]?|perl|ruby|php|ping|nslookup|powershell|cmd|chmod|rm|sleep)`
 
 var builtinSpecs = []spec{
@@ -35,7 +37,7 @@ var builtinSpecs = []spec{
 		description: "boolean tautology such as ' OR 1=1",
 		owasp:       "A03:2021",
 		targets:     TargetQuery | TargetBody,
-		hints:       []string{"or", "and", "||", "&&"},
+		hints:       []string{"'", "\"", "\x60", ")", "or ", "and ", "or\n", "and\n"},
 		sqlView:     true,
 		patterns: []string{
 			`['"\x60)]\s*(or|and|\|\||&&)\s*['"\x60(]?\s*[\w-]+\s*['"\x60]?\s*(=|<>|!=|<=>|\blike\b)\s*['"\x60]?\s*[\w-]+`,
@@ -232,7 +234,8 @@ var builtinSpecs = []spec{
 		description: "known vulnerability scanner user agent",
 		owasp:       "A05:2021",
 		targets:     TargetUserAgent,
-		patterns:    []string{`\b(sqlmap|nikto|nmap|masscan|acunetix|nessus|openvas|wpscan|dirbuster|gobuster|feroxbuster|ffuf|nuclei|zgrab|hydra|w3af|arachni|netsparker|joomscan|whatweb|wfuzz|jaeles)\b`},
+		hints:       scannerNames,
+		patterns:    []string{`\b(` + strings.Join(scannerNames, "|") + `)\b`},
 	},
 	{
 		id:          "FILE-001",
@@ -249,6 +252,7 @@ var builtinSpecs = []spec{
 		description: "backup, dump or server info file probe",
 		owasp:       "A05:2021",
 		targets:     TargetPath,
+		hints:       []string{".bak", ".old", ".orig", ".sw", ".sql", "wp-config", "phpinfo", "server-", "web.config", "id_rsa", "id_ed25519"},
 		patterns: []string{
 			`\.(bak|old|orig|swp|swo|sql|sqlite3?)$`,
 			`(^|/)(wp-config\.php|phpinfo\.php|server-status|server-info|web\.config|id_rsa|id_ed25519)(/|$)`,
