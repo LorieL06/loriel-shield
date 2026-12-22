@@ -1,0 +1,10 @@
+/bin/
+/dist/
+*.test
+*.out
+coverage.html
+*.prof
+.idea/
+.vscode/
+.DS_Store
+/shield.yaml
