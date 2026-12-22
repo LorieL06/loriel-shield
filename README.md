@@ -180,7 +180,7 @@ A good way to roll it out is `mode: detect` first, watch `shield_rule_matches_to
 ## Tests and benchmarks
 
 ```bash
-make all     # gofmt check, go vet, go test -race, build
+make all
 make cover
 make bench
 ```
