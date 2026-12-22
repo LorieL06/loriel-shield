@@ -51,7 +51,7 @@ func percentDecode(s string, plusAsSpace bool) string {
 		case c == '+' && plusAsSpace:
 			b.WriteByte(' ')
 		case c == '%' && i+5 < len(s) && (s[i+1] == 'u' || s[i+1] == 'U') && allHex(s[i+2:i+6]):
-			b.WriteRune(rune(hexValue(s[i+2:i+6])))
+			b.WriteRune(rune(hexValue(s[i+2 : i+6])))
 			i += 5
 		case c == '%' && i+2 < len(s) && isHex(s[i+1]) && isHex(s[i+2]):
 			b.WriteByte(byte(hexValue(s[i+1 : i+3])))
